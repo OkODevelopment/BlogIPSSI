@@ -1,0 +1,3 @@
+# Enable CSRF protection (stateful, session-based)
+framework:
+    csrf_protection: true

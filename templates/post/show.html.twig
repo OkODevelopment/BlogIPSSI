@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ post.title }} - Blog IPSSI{% endblock %}
+
+{% block body %}
+<div class="row">
+    <div class="col-lg-8">
+        <h1 class="mb-3">{{ post.title }}</h1>
+        <p class="text-muted">{{ post.publishedAt|date('d/m/Y H:i') }} | {{ post.category.name }}</p>
+        <img class="img-fluid rounded mb-3" src="{{ post.picture }}" alt="{{ post.title }}">
+        <div class="post-content mb-4">{{ post.content }}</div>
+
+        <h3 class="mt-5">Commentaires</h3>
+        <div class="list-group mb-4">
+            {% for comment in post.comments %}
+                {% set visible = (comment.status == 'approved' or comment.status is null or is_granted('ROLE_ADMIN')) %}
+                {% if visible %}
+                    <div class="list-group-item">
+                        <div class="d-flex justify-content-between">
+                            <strong>{{ comment.author.firstName }} {{ comment.author.lastName }}</strong>
+                            <small class="text-muted">{{ comment.createdAt|date('d/m/Y H:i') }}</small>
+                        </div>
+                        <p class="mb-1">{{ comment.content }}</p>
+                        {% if comment.status %}
+                            <span class="badge bg-secondary">{{ comment.status }}</span>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% else %}
+                <div class="list-group-item">Aucun commentaire pour le moment.</div>
+            {% endfor %}
+        </div>
+
+        {% if app.user %}
+            <h4>Laisser un commentaire</h4>
+            {{ form_start(commentForm) }}
+                {{ form_row(commentForm.content) }}
+                <button class="btn btn-primary" type="submit">Envoyer</button>
+            {{ form_end(commentForm) }}
+        {% else %}
+            <div class="alert alert-warning">Connecte-toi pour commenter.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+body {
+    background: #f8f9fa;
+}
+
+.card-img-top {
+    max-height: 240px;
+    object-fit: cover;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.post-content {
+    white-space: pre-wrap;
+}

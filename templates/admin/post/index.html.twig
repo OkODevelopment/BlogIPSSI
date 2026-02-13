@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Posts{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Gestion des articles</h1>
+    <a class="btn btn-success" href="{{ path('admin_post_new') }}">Nouvel article</a>
+</div>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Categorie</th>
+            <th>Publie</th>
+            <th>Auteur</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for post in posts %}
+            <tr>
+                <td>{{ post.title }}</td>
+                <td>{{ post.category.name }}</td>
+                <td>{{ post.publishedAt|date('d/m/Y') }}</td>
+                <td>{{ post.author.firstName }} {{ post.author.lastName }}</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" href="{{ path('admin_post_edit', {id: post.id}) }}">Edit</a>
+                    <form method="post" action="{{ path('admin_post_delete', {id: post.id}) }}" class="d-inline">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete_post_' ~ post.id) }}">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">Aucun article.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

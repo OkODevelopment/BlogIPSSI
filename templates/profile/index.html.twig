@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil - Blog IPSSI{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">Mon profil</h1>
+{{ form_start(profileForm) }}
+    {{ form_row(profileForm.email) }}
+    <div class="row">
+        <div class="col-md-6">{{ form_row(profileForm.firstName) }}</div>
+        <div class="col-md-6">{{ form_row(profileForm.lastName) }}</div>
+    </div>
+    {{ form_row(profileForm.profilePicture) }}
+    <button class="btn btn-primary" type="submit">Mettre a jour</button>
+{{ form_end(profileForm) }}
+{% endblock %}

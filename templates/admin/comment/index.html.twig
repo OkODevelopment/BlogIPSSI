@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin Comments{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">Gestion des commentaires</h1>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Auteur</th>
+            <th>Article</th>
+            <th>Contenu</th>
+            <th>Statut</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for comment in comments %}
+            <tr>
+                <td>{{ comment.author.firstName }} {{ comment.author.lastName }}</td>
+                <td>{{ comment.post.title }}</td>
+                <td>{{ comment.content|slice(0, 80) }}</td>
+                <td>{{ comment.status }}</td>
+                <td class="text-end">
+                    <form method="post" action="{{ path('admin_comment_approve', {id: comment.id}) }}" class="d-inline">
+                        <input type="hidden" name="_token" value="{{ csrf_token('approve_comment_' ~ comment.id) }}">
+                        <button class="btn btn-sm btn-outline-success" type="submit">Approuver</button>
+                    </form>
+                    <form method="post" action="{{ path('admin_comment_reject', {id: comment.id}) }}" class="d-inline">
+                        <input type="hidden" name="_token" value="{{ csrf_token('reject_comment_' ~ comment.id) }}">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Rejeter</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">Aucun commentaire.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

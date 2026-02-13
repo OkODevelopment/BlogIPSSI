@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register - Blog IPSSI{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <h1 class="mb-4">Inscription</h1>
+        {{ form_start(registrationForm, { attr: { 'data-turbo': 'false' } }) }}
+            {{ form_errors(registrationForm) }}
+            {{ form_row(registrationForm.email) }}
+            <div class="row">
+                <div class="col-md-6">{{ form_row(registrationForm.firstName) }}</div>
+                <div class="col-md-6">{{ form_row(registrationForm.lastName) }}</div>
+            </div>
+            {{ form_row(registrationForm.profilePicture) }}
+            {{ form_row(registrationForm.plainPassword) }}
+            <button class="btn btn-success" type="submit">S'inscrire</button>
+        {{ form_end(registrationForm) }}
+    </div>
+</div>
+{% endblock %}
